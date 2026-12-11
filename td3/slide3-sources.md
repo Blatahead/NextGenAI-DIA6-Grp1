@@ -43,4 +43,8 @@ Slide 3 is the third slide of [`slides-B.md`](slides-B.md). Commands are run fro
 
 To follow three links before the commit: the L6 cost per question, the tipping point and one of the intervals.
 
-Checked by: _[name, pair]_ — result: _[found / not found]_
+Checked by: Benjamin ZILBER, pair A — result: found (3 of 3)
+
+- L6 cost per question: 0.000306844 USD in [`configuration-table-td3.csv`](configuration-table-td3.csv) line 7 and in the output of `python td3/analysis_c.py`.
+- Tipping point L1 / L6: E* = 0.00106071 USD in the output of `python td3/analysis_c.py` and in [`analysis.md`](analysis.md) §2, line 25.
+- Interval of L6, 0 of 20 wrong: 0 % to 16.1 % in the output of `python td3/analysis_c.py` and in [`analysis.md`](analysis.md) §3, line 43.
