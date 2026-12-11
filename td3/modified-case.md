@@ -73,4 +73,4 @@ Almost all of it is the cost of the 10 abstentions (6.25 USD); the calls are 0.0
 - Same as `decision.md`: twenty questions, one run per cell, E and A are assumptions of the sub-group.
 - The refused calls are derived from our TD 1 traces (one 404 per question), not observed: we did not call the API today.
 - L5 and L3 rest on replayed lines of a model that has no endpoint on 2026-12-02.
-- The 6.25 USD of abstentions assumes an analyst is available within the week; if not, an abstention costs more and L1 gets closer (L1 becomes cheaper than L6 if A > 20 USD: 10/20 × A > 2/20 × 100).
+- The 6.25 USD of abstentions assumes an analyst is available within the week; if not, an abstention costs more and L1 gets closer (L1 becomes cheaper than L6 if A > 20 USD: 10/20 × A > 2/20 × 100). The other way round, with A = 12.50 USD, L1 becomes cheaper if E < 62.50 USD (`td3/review-B.md`, point 5): the margin of the decision is now small.

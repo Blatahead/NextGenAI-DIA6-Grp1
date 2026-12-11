@@ -18,6 +18,7 @@ Report: [`reports/td3.md`](../reports/td3.md). No new network call: everything r
 | `modified-case.md`, `modified-case-table.csv` | Step 5: modified case (`gpt-oss-120b` withdrawn), new table, new decision, difference line by line | B |
 | `analysis.md` | Step 3: tipping point, uncertainty, limits | C (Emma, Bart) |
 | `review-A.md`, `review-B.md`, `review-C.md` | Step 4: cross-review | A, B, C |
+| `review_b_check.py`, `review-b-output.txt` | Step 4: pair B's independent recomputation of C's tipping points and intervals (`python td3/review_b_check.py`) and its printout | B |
 | `review_a_check.py` | Step 4: pair A's independent recomputation of B's decision and modified table (`python td3/review_a_check.py`) | A |
 
 ## Rebuild the table
