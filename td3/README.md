@@ -12,7 +12,10 @@ Report: [`reports/td3.md`](../reports/td3.md). No new network call: everything r
 | `build_table_td3.py` | Step 1: the file that computes the configuration table | A (Benjamin, Antonin) |
 | `configuration-table-td3.csv` | Step 1: the configuration table, 7 lines (6 required + the optional 3-of-5 quorum), columns of `kit/templates/configuration-comparison-en.csv` (pack 2026-12-07) plus `coverage` | A |
 | `cost-per-call-td3.csv` | Step 1: one line per call of each configuration (columns of `kit/templates/cost-calculation-en.csv`), with its trace line and its dated price; each table total is the sum of these lines | A |
-| `decision.md` | Step 2: outcomes and decision | B (Jean-Walter, Noé) |
+| `decision.md` | Step 2: outcomes checked against A's table, use case, total cost per question, recommendation and its check | B (Jean-Walter, Noé) |
+| `decision_b.py`, `decision-b-output.txt` | Steps 2 and 5: script that checks A's outcomes (independent read of the traces, `vote_k_sur_n`), computes the costs and builds the modified table; its printout | B |
+| `slides-B.md` | The 3 slides (Marp Markdown) | B |
+| `modified-case.md`, `modified-case-table.csv` | Step 5: modified case (`gpt-oss-120b` withdrawn), new table, new decision, difference line by line | B |
 | `analysis.md` | Step 3: tipping point, uncertainty, limits | C (Emma, Bart) |
 | `review-A.md`, `review-B.md`, `review-C.md` | Step 4: cross-review | A, B, C |
 

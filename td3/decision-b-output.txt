@@ -1,0 +1,115 @@
+1. Matrix models x questions (last attempt; R right, W wrong, - no value)
+case   120b    20b   qwen  north   dots    day  type
+C01       R      R      R      R      R      R  period
+C02       R      W      R      -      W      R  age on a reference date
+C03       R      R      R      R      R      R  product list
+C04       R      R      R      R      R      R  period
+C05       R      R      R      R      R      R  period
+C06       R      R      R      R      R      R  period
+C07       R      R      R      R      R      R  period
+C08       R      R      R      W      R      R  age on a reference date
+C09       R      R      W      W      R      R  age on a reference date
+C10       R      R      W      W      W      R  age at the time of the order
+C11       R      W      R      W      W      R  age on a reference date
+C12       R      R      R      R      R      R  product list
+C13       R      R      R      R      R      R  product list
+C14       R      R      R      R      R      R  product list
+C15       R      R      W      W      W      R  period + age on a reference date
+C16       R      R      W      R      W      R  age on a reference date + product list
+C17       R      R      W      W      -      R  period + age on a reference date + product list
+C18       R      R      -      W      W      W  period + age at the time of the order
+C19       R      R      -      W      W      W  period + age on a reference date + product list
+C20       R      R      R      R      R      R  period
+    120b: 20 right, 0 wrong [], 0 no value []; all failures on age: True
+     20b: 18 right, 2 wrong ['C02', 'C11'], 0 no value []; all failures on age: True
+    qwen: 13 right, 5 wrong ['C09', 'C10', 'C15', 'C16', 'C17'], 2 no value ['C18', 'C19']; all failures on age: True
+   north: 11 right, 8 wrong ['C08', 'C09', 'C10', 'C11', 'C15', 'C17', 'C18', 'C19'], 1 no value ['C02']; all failures on age: True
+    dots: 12 right, 7 wrong ['C02', 'C10', 'C11', 'C15', 'C16', 'C18', 'C19'], 1 no value ['C17']; all failures on age: True
+     day: 18 right, 2 wrong ['C18', 'C19'], 0 no value []; all failures on age: True
+
+2. Vote decisions (vote_k_sur_n, cross-checked against a plain re-implementation)
+case  L4 2-of-3 TD2 (120b,north,qwen)    L5 2-of-3 day (120b,20b,day)       L7 3-of-5           
+C01   792800 (3 votes) right             792800 (3 votes) right             792800 (5 votes) right
+C02   590320 (2 votes) right             590320 (2 votes) right             abstain (max 2)     
+C03   936350 (3 votes) right             936350 (3 votes) right             936350 (5 votes) right
+C04   2826250 (3 votes) right            2826250 (3 votes) right            2826250 (5 votes) right
+C05   38480 (3 votes) right              38480 (3 votes) right              38480 (5 votes) right
+C06   0 (3 votes) right                  0 (3 votes) right                  0 (5 votes) right   
+C07   13970 (3 votes) right              13970 (3 votes) right              13970 (5 votes) right
+C08   605580 (2 votes) right             605580 (3 votes) right             605580 (4 votes) right
+C09   0 (2 votes) WRONG                  487980 (3 votes) right             487980 (3 votes) right
+C10   119410 (2 votes) WRONG             558980 (3 votes) right             119410 (3 votes) WRONG
+C11   446690 (2 votes) right             446690 (2 votes) right             abstain (max 2)     
+C12   1666490 (3 votes) right            1666490 (3 votes) right            1666490 (5 votes) right
+C13   107740 (3 votes) right             107740 (3 votes) right             107740 (5 votes) right
+C14   0 (3 votes) right                  0 (3 votes) right                  0 (5 votes) right   
+C15   abstain (max 1)                    168680 (3 votes) right             abstain (max 2)     
+C16   376740 (2 votes) right             376740 (3 votes) right             376740 (3 votes) right
+C17   abstain (max 1)                    258180 (3 votes) right             abstain (max 2)     
+C18   abstain (max 1)                    62480 (2 votes) right              abstain (max 2)     
+C19   abstain (max 1)                    1990 (2 votes) right               abstain (max 2)     
+C20   1106090 (3 votes) right            1106090 (3 votes) right            1106090 (5 votes) right
+
+3. Pair A's table checked (correct / incorrect / abstentions)
+  L1 openai/gpt-oss-20b alone                                    18 /  2 /  0  = A: OK
+  L2 openai/gpt-oss-120b alone                                   20 /  0 /  0  = A: OK
+  L3 day model alone (inclusionai/ling-3.0-flash-sante:free)     18 /  2 /  0  = A: OK
+  L4 2-of-3 quorum of TD 2                                       14 /  2 /  4  = A: OK
+  L5 2-of-3 quorum of the day                                    20 /  0 /  0  = A: OK
+  L6 routing rule of TD 2                                        20 /  0 /  0  = A: OK
+  L7 3-of-5 quorum of TD 2 (optional)                            13 /  1 /  6  = A: OK
+
+4. Total cost per question, first table  (E = 100 USD, A = 12.50 USD)
+configuration                                                       calls/q     wrong    no ans  risk part        total/q  known sub/q
+L1 openai/gpt-oss-20b alone                                     0.000200773   2 of 20   0 of 20         10   10.000200773  0.000200773
+L2 openai/gpt-oss-120b alone                                    0.000377358   0 of 20   0 of 20          0    0.000377358  0.000377358
+L3 day model alone (inclusionai/ling-3.0-flash-sante:free)              N/A   2 of 20   0 of 20         10            N/A          N/A
+L4 2-of-3 quorum of TD 2                                                N/A   2 of 20   4 of 20       12.5            N/A  0.001367838
+L5 2-of-3 quorum of the day                                             N/A   0 of 20   0 of 20          0            N/A  0.000578131
+L6 routing rule of TD 2                                         0.000306844   0 of 20   0 of 20          0    0.000306844  0.000306844
+L7 3-of-5 quorum of TD 2 (optional)                                     N/A   1 of 20   6 of 20       8.75            N/A  0.001568611
+
+5. Modified case: line by line (first table -> modified table)
+  L1 openai/gpt-oss-20b alone: unchanged
+  L2 openai/gpt-oss-120b alone: access_failures 0 -> 20; known_usage_attempts 20 -> 0; coverage 20/20 -> 0/0; correct 20 -> 0; abstentions 0 -> 20; api_equivalent_usd_ex_tax 0.00754716 -> 0; known_subtotal_usd_ex_tax 0.00754716 -> 0; api_equivalent_per_question_usd_ex_tax 0.000377358 -> 0
+  L3 day model alone (inclusionai/ling-3.0-flash-sante:free): unchanged
+  L4 2-of-3 quorum of TD 2: access_failures 6 -> 26; known_usage_attempts 59 -> 39; coverage 39/59 -> 19/39; correct 14 -> 10; abstentions 4 -> 8; known_subtotal_usd_ex_tax 0.02735676 -> 0.0198096
+  L5 2-of-3 quorum of the day: access_failures 2 -> 22; known_usage_attempts 60 -> 40; coverage 40/60 -> 20/40; correct 20 -> 16; abstentions 0 -> 4; known_subtotal_usd_ex_tax 0.01156262 -> 0.00401546
+  L6 routing rule of TD 2: access_failures 1 -> 11; known_usage_attempts 20 -> 10; coverage 20/20 -> 10/10; correct 20 -> 10; abstentions 0 -> 10; api_equivalent_usd_ex_tax 0.00613688 -> 0.00153708; known_subtotal_usd_ex_tax 0.00613688 -> 0.00153708; api_equivalent_per_question_usd_ex_tax 0.000306844 -> 0.000076854
+  L7 3-of-5 quorum of TD 2 (optional): access_failures 8 -> 28; known_usage_attempts 99 -> 79; coverage 59/99 -> 39/79; correct 13 -> 11; abstentions 6 -> 8; known_subtotal_usd_ex_tax 0.03137222 -> 0.02382506
+
+  L6 routes: {'C01': 'groq-gpt-oss-20b-free', 'C02': '404 then abstain', 'C03': 'groq-gpt-oss-20b-free', 'C04': 'groq-gpt-oss-20b-free', 'C05': 'groq-gpt-oss-20b-free', 'C06': 'groq-gpt-oss-20b-free', 'C07': 'groq-gpt-oss-20b-free', 'C08': '404 then abstain', 'C09': '404 then abstain', 'C10': '404 then abstain', 'C11': '404 then abstain', 'C12': 'groq-gpt-oss-20b-free', 'C13': 'groq-gpt-oss-20b-free', 'C14': 'groq-gpt-oss-20b-free', 'C15': '404 then abstain', 'C16': '404 then abstain', 'C17': '404 then abstain', 'C18': '404 then abstain', 'C19': '404 then abstain', 'C20': 'groq-gpt-oss-20b-free'}
+
+  Votes after the withdrawal:
+  C01   792800 right                   792800 right                   792800 right                  
+  C02   abstain (max 1)                abstain (max 1)                abstain (max 1)               
+  C03   936350 right                   936350 right                   936350 right                  
+  C04   2826250 right                  2826250 right                  2826250 right                 
+  C05   38480 right                    38480 right                    38480 right                   
+  C06   0 right                        0 right                        0 right                       
+  C07   13970 right                    13970 right                    13970 right                   
+  C08   abstain (max 1)                605580 right                   605580 right                  
+  C09   0 WRONG                        487980 right                   abstain (max 2)               
+  C10   119410 WRONG                   558980 right                   119410 WRONG                  
+  C11   abstain (max 1)                abstain (max 1)                abstain (max 2)               
+  C12   1666490 right                  1666490 right                  1666490 right                 
+  C13   107740 right                   107740 right                   107740 right                  
+  C14   0 right                        0 right                        0 right                       
+  C15   abstain (max 1)                168680 right                   abstain (max 2)               
+  C16   abstain (max 1)                376740 right                   abstain (max 2)               
+  C17   abstain (max 1)                258180 right                   abstain (max 1)               
+  C18   abstain (max 1)                abstain (max 1)                abstain (max 1)               
+  C19   abstain (max 1)                abstain (max 1)                abstain (max 1)               
+  C20   1106090 right                  1106090 right                  1106090 right                 
+
+6. Total cost per question, modified table  (E = 100 USD, A = 12.50 USD)
+configuration                                                       calls/q     wrong    no ans  risk part        total/q  known sub/q
+L1 openai/gpt-oss-20b alone                                     0.000200773   2 of 20   0 of 20         10   10.000200773  0.000200773
+L2 openai/gpt-oss-120b alone                                              0   0 of 20  20 of 20       12.5           12.5            0
+L3 day model alone (inclusionai/ling-3.0-flash-sante:free)              N/A   2 of 20   0 of 20         10            N/A          N/A
+L4 2-of-3 quorum of TD 2                                                N/A   2 of 20   8 of 20         15            N/A   0.00099048
+L5 2-of-3 quorum of the day                                             N/A   0 of 20   4 of 20        2.5            N/A  0.000200773
+L6 routing rule of TD 2                                         0.000076854   0 of 20  10 of 20       6.25    6.250076854  0.000076854
+L7 3-of-5 quorum of TD 2 (optional)                                     N/A   1 of 20   8 of 20         10            N/A  0.001191253
+
+written: td3/modified-case-table.csv (7 lines)
