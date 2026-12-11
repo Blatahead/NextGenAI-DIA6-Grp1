@@ -1,0 +1,34 @@
+1. Inputs typed by hand in analysis_c.py
+  price openai/gpt-oss-120b: C 0.33/0.71, day-prices.csv 0.33/0.71 (2026-12-02) -> same
+  price openai/gpt-oss-20b: C 0.17/0.36, day-prices.csv 0.17/0.36 (2026-12-02) -> same
+  AGE set: C ['C02', 'C08', 'C09', 'C10', 'C11', 'C15', 'C16', 'C17', 'C18', 'C19']; routed to gpt-oss-120b by choose() in A's L6: ['C02', 'C08', 'C09', 'C10', 'C11', 'C15', 'C16', 'C17', 'C18', 'C19'] -> same
+
+2. Tipping point L1 / L6 (cost of an error)
+  L1 0.000200773 | L2 0.000377358 | L6 0.000306844 USD per question; L6 - L1 = 0.000106071
+  E* = (L6 - L1) / (2/20)                                    recomputed 0.0010607100   C: 0.00106071   OK
+  check: at E*, L1 total 0.000306844 = L6 total 0.000306844
+  our use case: E = 100 USD, i.e. 94,276 x E* -> L6
+
+3. Tipping point L2 / L6 (price of gpt-oss-20b x f)
+  L2 - L6 per question                                       recomputed 0.0000705140   C: 0.000070514   OK
+  f = cost of 120b on no-age / cost of 20b on no-age         recomputed 1.9175059203   C: 1.9175   OK
+  input price at f (USD per million)                         recomputed 0.3259760065   C: 0.3260   OK
+  output price at f (USD per million)                        recomputed 0.6903021313   C: 0.6903   OK
+  check: L6 with 20b prices x f = 0.000377358 = L2 0.000377358
+
+4. Wilson 95 % intervals (n = 20, z = 1.96)
+  0 of 20: 0.0000 to 0.1611   (closed form for x = 0: z^2/(n+z^2) = 0.1611)
+  2 of 20: 0.0279 to 0.3010
+  upper bound, 0 of 20                                       recomputed 0.1611301255   C: 0.161   OK
+  lower bound, 2 of 20                                       recomputed 0.0278658940   C: 0.028   OK
+  upper bound, 2 of 20                                       recomputed 0.3010382064   C: 0.301   OK
+  both at upper bound: L6 cheaper when E >                   recomputed 0.0007581478   C: 0.00076   OK
+  L6 at upper bound, L1 at observed 10 %: L6 - L1 = 0.000106071 + (0.1611 - 0.1) x E > 0 for every E >= 0 -> L1 cheaper, as C writes
+  with our E = 100: errors of L6 at its upper bound = 16.11 USD per question (L1 observed: 10)
+
+5. Added by review B: tipping points of the modified case (gpt-oss-120b withdrawn)
+  L1 2 of 20 wrong, L6 10 of 20 no answer; calls L1 0.000200773, L6 0.000076854
+  with E = 100: L1 cheaper than modified L6 when A > 20.000247838 USD (ours: 12.50)
+  with A = 12.50: L1 cheaper than modified L6 when E < 62.498760810 USD (ours: 100)
+
+ALL C FIGURES REPRODUCED

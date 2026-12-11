@@ -26,7 +26,7 @@ L6 costs 0.000306844 - 0.000200773 = 0.000106071 USD more per question and avoid
 
 **Below about 0.0011 USD per error, `gpt-oss-20b` alone is cheaper. Above it, our routing rule is cheaper.**
 
-Our use case: _[use case and E from pair B, `td3/decision.md`]_. It is _[above / below]_ the tipping point, so _[configuration]_ applies.
+Our use case (pair B, `td3/decision.md` §2): the internal dashboard of the sales team, E = 100 USD per error. It is far above the tipping point (about 94,000 × E*), so our routing rule (L6) applies.
 
 ### L2 against L6: the price moves
 
