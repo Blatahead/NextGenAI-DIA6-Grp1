@@ -130,7 +130,14 @@ _To fill (group). At least:_
 
 ## 9. Oral
 
-_To fill after the oral: time, members present, questions asked, assessment if communicated._
+- Time: 16:30, Friday 11 December 2026 (the slot had moved; the oral was given in French).
+- Members present: all six (Benjamin, Antonin, Jean-Walter, Noé, Emma, Bart).
+- Questions asked (4):
+  1. What is the project for, in general: what is the use of what we measure?
+  2. "Show us an abstention in the CSV files." _To complete: file and line shown._
+  3. If the project were put online, how would we detect and prevent errors?
+  4. _To complete._
+- Assessment: _to complete if communicated._
 
 ## 10. Contributions
 
