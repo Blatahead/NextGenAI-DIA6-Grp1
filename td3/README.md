@@ -17,10 +17,28 @@ Report: [`reports/td3.md`](../reports/td3.md). No new network call: everything r
 | `slides-B.md` | The 3 slides (Marp Markdown) | B |
 | `slides-td3-fr.pdf`, `slides-td3-fr.html`, `build_slides_td3.py` | The same 3 slides, in French, for the oral (16:9 PDF). Every figure is read from the traces and tables of the repository by `python td3/build_slides_td3.py`, which writes the HTML; the PDF is that HTML printed with Chrome (`--headless --print-to-pdf`). The figures of slide 3 are those of `slide3-sources.md` | A |
 | `modified-case.md`, `modified-case-table.csv` | Step 5: modified case (`gpt-oss-120b` withdrawn), new table, new decision, difference line by line | B |
-| `analysis.md` | Step 3: tipping point, uncertainty, limits | C (Emma, Bart) |
+| `analysis.md`, `analysis_c.py` | Step 3: tipping point, uncertainty, limits; the script prints every figure of `analysis.md` (`python td3/analysis_c.py`) | C (Emma, Bart) |
+| `slide3-sources.md` | Step 6: each figure of slide 3 linked to its file and line, the L6 cost followed down to the tokens, and the check by a member of another pair | C (check: A) |
 | `review-A.md`, `review-B.md`, `review-C.md` | Step 4: cross-review | A, B, C |
-| `review_b_check.py`, `review-b-output.txt` | Step 4: pair B's independent recomputation of C's tipping points and intervals (`python td3/review_b_check.py`) and its printout | B |
 | `review_a_check.py` | Step 4: pair A's independent recomputation of B's decision and modified table (`python td3/review_a_check.py`) | A |
+| `review_b_check.py`, `review-b-output.txt` | Step 4: pair B's independent recomputation of C's tipping points and intervals (`python td3/review_b_check.py`) and its printout | B |
+| `review_c_check.py` | Step 4: pair C's independent recomputation of A's line L4 (`python td3/review_c_check.py`) | C |
+
+## Rebuild everything
+
+From the root of the repository (Python 3, standard library only, no key, no network), in this order:
+
+```bash
+python td3/build_table_td3.py    # Step 1 (A): configuration table and cost of every call
+python td3/decision_b.py         # Steps 2 and 5 (B): outcomes check, costs, modified table
+python td3/analysis_c.py         # Step 3 (C): tipping points and intervals
+python td3/review_a_check.py     # Step 4: review A
+python td3/review_b_check.py     # Step 4: review B
+python td3/review_c_check.py     # Step 4: review C
+python td3/build_slides_td3.py   # French slides (HTML; the PDF is printed from it)
+```
+
+Checked on a fresh clone of `main` (11 Dec 2026): every command ends without error and the CSV files it rewrites are byte-identical to the committed ones.
 
 ## Rebuild the table
 

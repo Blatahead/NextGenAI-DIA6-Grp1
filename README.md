@@ -19,9 +19,9 @@ TD 1 roles: A, B, C and E each ran one model (20 cells); Emma and Bart ran D tog
 
 ## Course pack and environment
 
-- Course pack: **2026-11-18-students-5** (TD 1 run with pack 2026-10-18-students-1; model selection `kit/modeles-autorises.json` of **2026-10-14**). Reference site: https://storage.googleapis.com/docs.g.quanticfactory.io/ESILV/next-generation-ai/latest/index.html
+- Course pack: **2026-12-10-students-6** for TD 3 (kit of 07/12/2026; its only change used here is the template `kit/templates/configuration-comparison-en.csv`). TD 2 used pack 2026-11-18-students-5 and TD 1 pack 2026-10-18-students-1; model selection `kit/modeles-autorises.json` of **2026-10-14**. Reference site: https://storage.googleapis.com/docs.g.quanticfactory.io/ESILV/next-generation-ai/latest/index.html
 - Database: `kit/data/boutique.sqlite`, seed 20260925, SHA-256 `0077e235adc2ca647b484e3083c98a6d7cae3ef3655ce366a299caf13398fec2` (never modified).
-- Python 3.10+ (tested with 3.13.7, SQLite 3.50.4), only extra package: `requests`.
+- Python 3.10+ (tested with 3.13.7 and 3.14.8, SQLite 3.50.4), only extra package: `requests` (TD 2 and TD 3 scripts use the standard library only).
 - Models: the five proposed models of 14 Oct 2026 — Groq Free (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`) and OpenRouter free routes (`cohere/north-mini-code:free`, `dots-studio/dots-3-note-preview:free`). No paid access. If a proposed model is replaced by another free model (allowed by the TD 1 assignment), the replacement, its reason and date are documented in `td1/notes/run-notes-td1.md` and `td1/five-model-summary-en.csv`.
 - API keys live only in environment variables (`GROQ_API_KEY`, `OPENROUTER_API_KEY`), never in this repository.
 
@@ -52,6 +52,7 @@ topic2-symbolic-ai/  Topic 2 of the module (SymPy exercise notebooks), separate 
 | `kit/templates/` | Blank forms for TD 2 / TD 3 (routing rule, voting tests, costs, contributions) | kit |
 | `td1/` | References, raw and merged traces, the two summaries, run notes | ours |
 | `td2/A-quorum/`, `td2/B-consensus/`, `td2/C-routing/` | One folder per pair: scripts, outputs and notes of Steps 1, 2 and 3 | ours |
+| `td3/` | Data of the day (prices, replayed day-model traces, modified case: kept as received), configuration table, decision, analysis, modified case, cross-reviews, slides | data of the day: course; the rest: ours |
 | `reports/td1.md`, `td2.md`, `td3.md` | Session reports | ours |
 
 ## Reproduce
@@ -79,6 +80,15 @@ python3 kit/atelier-vote.py --traces td1/traces-td1.csv --case C10  # fixed 2-of
 python3 td2/A-quorum/vote_td2.py                                    # Step 1: tests + 2-of-3 vs 3-of-5 on the twenty questions
 python3 td2/B-consensus/wrong-consensus-td2.py                      # Step 2: wrong consensus, delta queries, checks
 python3 kit/atelier-routage.py                                      # Step 3: routing simulator (our rule)
+
+# TD 3 (offline, on the TD 1 traces and the data of the day in td3/)
+python3 td3/build_table_td3.py    # Step 1: configuration table and cost of every call
+python3 td3/decision_b.py         # Steps 2 and 5: outcomes check, costs per question, modified table
+python3 td3/analysis_c.py         # Step 3: tipping points and intervals
+python3 td3/review_a_check.py     # Step 4: the three cross-reviews
+python3 td3/review_b_check.py
+python3 td3/review_c_check.py
+python3 td3/build_slides_td3.py   # the French slides of the oral (HTML)
 ```
 
 The skeleton reads `reference-td1.csv` next to itself by default: pass `--reference td1/reference-td1.csv` when scoring, and always pass `--state` / `--out` (their default is the current folder).
@@ -102,3 +112,4 @@ _Exact commands actually run (per operator, with dates) are recorded in `td1/not
 ## Status
 
 - TD 1: _in progress_ — completed work and open blocks are listed in `reports/td1.md`.
+- TD 3: session and oral done on 11 Dec 2026; report `reports/td3.md` to finish by 13 Dec 2026, 23:59 (open blocks marked _to fill_).

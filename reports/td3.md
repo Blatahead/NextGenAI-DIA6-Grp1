@@ -66,50 +66,112 @@ The full calculation is in [`td3/README.md`](../td3/README.md). With the kit pri
   - Pair C recomputed line L4 and found no discrepancy ([`review-C.md`](../td3/review-C.md)).
   - Pair B re-read the traces and confirmed every right, wrong and no-answer count ([`decision.md`](../td3/decision.md) §1).
 - **What failed or was corrected:** the first version cited only the last physical line of each trace row. Because the SQL spans several lines, we changed it to cite the full range (for example "lines 2-5").
-- _To complete if needed (pair A)._
 
 ## 2. Step 2 — The outcomes and the decision (Pair B)
 
-_To fill (pair B), with links to [`td3/decision.md`](../td3/decision.md), [`td3/decision-b-output.txt`](../td3/decision-b-output.txt) and [`td3/slides-B.md`](../td3/slides-B.md):_
-- the outcomes checked against A's table (no discrepancy);
-- the use case, E and A, and where they come from;
-- the total cost per question of the configurations, written as "x of 20";
-- the recommendation (L6) and its check;
-- the three slides;
-- what worked and what failed.
+_Draft written by pair A from the files of pair B; to validate by pair B._ Details: [`td3/decision.md`](../td3/decision.md); every figure is printed by `python td3/decision_b.py` ([`td3/decision-b-output.txt`](../td3/decision-b-output.txt)).
+
+### 2.1 Outcomes checked
+`td3/decision_b.py` reads the traces on its own (last attempt of each model on each question), applies our `vote_k_sur_n` to the quorums and `choose()` to L6, and compares each count with A's table. It stops on an `assert` if one count differs. **No discrepancy with pair A** on any of the 7 lines. Every failure of every model, the day model included, is on a question with an age filter.
+
+### 2.2 Use case, E and A
+- **Use case:** the internal dashboard of the shop's sales team. The figures are read by the team to plan campaigns; they are not shown to a customer and trigger no payment. This is the low-stakes row "Internal dashboard" of our TD 2 rule (`td2/C-routing/routing-rule-td2.md`, section 2).
+- **E = 100 USD** per error: 2 analyst hours to find, correct and re-send a wrong figure, at 50 USD per hour.
+- **A = 12.50 USD** per abstention: 15 minutes of an analyst who writes and checks the SQL by hand.
+- The 50 USD hour and both durations are **assumptions of the sub-group**, not measured ([`decision.md`](../td3/decision.md) lines 32–34). The ratio E / A = 8 is what drives the decision.
+
+### 2.3 Total cost per question
+Total per question = calls per question + (wrong / 20) × E + (no answer / 20) × A. The calls are the API equivalent of A's table; real spend (0 USD) is never added.
+
+| Line | Calls / question (USD) | Wrong | No answer | **Total / question (USD)** |
+|---|---:|---|---|---:|
+| L6 routing rule of TD 2 | 0.000306844 | 0 of 20 | 0 of 20 | **0.000306844** |
+| L2 `gpt-oss-120b` alone | 0.000377358 | 0 of 20 | 0 of 20 | **0.000377358** |
+| L1 `gpt-oss-20b` alone | 0.000200773 | 2 of 20 | 0 of 20 | **10.000200773** |
+| L3 day model alone | N/A | 2 of 20 | 0 of 20 | **N/A** (errors alone: 10) |
+| L4 2-of-3 of TD 2 | N/A (known ≥ 0.001367838) | 2 of 20 | 4 of 20 | **N/A** (errors + abstentions: 12.50) |
+| L5 2-of-3 of the day | N/A (known ≥ 0.000578131) | 0 of 20 | 0 of 20 | **N/A** |
+| L7 3-of-5 of TD 2 | N/A (known ≥ 0.001568611) | 1 of 20 | 6 of 20 | **N/A** (errors + abstentions: 8.75) |
+
+### 2.4 Recommendation and its check
+**L6, our TD 2 routing rule** (`gpt-oss-20b` without age, `gpt-oss-120b` with age): the lowest total that can be computed.
+- Against L1: 2 of 20 wrong cost 10 USD per question; L1 would win only if E were below 0.00106 USD (§3).
+- Against L2: same 0 of 20 wrong, 0.000070514 USD more per question.
+- Against L5: its known part alone (0.000578131) is already above L6, and the day model has no endpoint today (`td3/day-prices.csv` line 7).
+- L4 and L7 return a wrong consensus on C10 (L4 also on C09) and abstain on 4 to 6 questions.
+
+**The check that goes with it** ([`decision.md`](../td3/decision.md) §4): the SQL runs read-only in the sandbox, and a failure or a non-integer gives an abstention; on every age question the SQL also runs on the TD 2 boundary fixture (expected 110 cents) and the partition invariant, and a failure gives an abstention; the dashboard shows the route and the model of each figure. L6 is acceptable only because the use case is low-stakes.
+
+### 2.5 The three slides
+[`td3/slides-B.md`](../td3/slides-B.md) (Marp): 1. who answers what, 6 models × 20 questions; 2. what the vote decides, with and without the day model; 3. the decision for the internal sales dashboard. The French version used at the oral is [`td3/slides-td3-fr.pdf`](../td3/slides-td3-fr.pdf), rebuilt from the repository by `python td3/build_slides_td3.py`.
+
+### 2.6 What worked, what failed
+_To fill (pair B)._
 
 ## 3. Step 3 — The analysis (Pair C)
 
-_To fill (pair C), with links to [`td3/analysis.md`](../td3/analysis.md):_
-- the tipping point L1/L6 (E* = 0.00106071 USD) and L2/L6 (price factor 1.9175);
-- the Wilson intervals (0 of 20 gives 0 % to 16.1 %; 2 of 20 gives 2.8 % to 30.1 %);
-- the decision read again at the upper bound;
-- the limits;
-- what worked and what failed.
+_Draft written by pair A from the files of pair C; to validate by pair C._ Details: [`td3/analysis.md`](../td3/analysis.md); every figure is printed by `python td3/analysis_c.py`.
+
+### 3.1 Tipping points
+- **L1 against L6, the cost of an error moves.** L6 costs 0.000106071 USD more per question and avoids 2 wrong answers out of 20; neither line abstains, so A cancels out. 2/20 × E = 0.000106071 gives **E* = 0.00106071 USD**. Our E (100 USD) is about 94,000 × E*, so L6 applies.
+- **L2 against L6, the price moves.** Both have 0 of 20 wrong, so E cannot separate them. L6 stays cheaper while the price of `gpt-oss-20b` is below **1.9175 ×** today's price (0.3260 / 0.6903 USD per million input / output tokens).
+
+### 3.2 Uncertainty
+95 % Wilson interval (n = 20, z = 1.96) of the frequency of wrong answers:
+
+| Configuration | Observed | 95 % interval |
+|---|---|---|
+| L6 (and L2) | 0 of 20 | 0 % to 16.1 % |
+| L1 | 2 of 20 | 2.8 % to 30.1 % |
+
+Read again at the upper bound: if L6 is at 16.1 % while L1 stays at its observed 10 %, L1 is cheaper whatever E is, and the recommendation does not hold. If both are at their upper bound, L6 stays cheaper when E is above 0.00076 USD. The two intervals overlap: twenty questions do not prove that L6 makes fewer errors than L1. This is why the decision keeps its check (§2.4) and asks for a new measurement on more questions.
+
+### 3.3 What worked, what failed
+_To fill (pair C)._
 
 ## 4. Step 4 — The cross-review
 
 | Review | Reviewers | Recomputed | Found | Fixed |
 |---|---|---|---|---|
 | [`review-A.md`](../td3/review-A.md) | A (Benjamin, Antonin) | B's decision (7 lines, total per question) and the 7 lines of the modified table, with `td3/review_a_check.py` | No error of figure. Convention on the L2 subtotal in the modified case, `nature` label, placeholder in `analysis.md`, Step 5 done by B | Nothing in B's files. Placeholder passed to C |
-| [`review-B.md`](../td3/review-B.md) | B (Jean-Walter, Noé) | C's tipping points and intervals, with `td3/review_b_check.py` | _to fill (pair B)_ | _to fill (pair B)_ |
-| [`review-C.md`](../td3/review-C.md) | C (Emma, Bart) | A's line L4, with `td3/review_c_check.py` | _to fill (pair C)_ | _to fill (pair C)_ |
+| [`review-B.md`](../td3/review-B.md) | B (Jean-Walter, Noé) | C's tipping points and intervals, with `td3/review_b_check.py` (costs read from A's per-call file, not from C's script) | No error of figure. Placeholder left in `analysis.md` §2; the upper bound of L6 read with our E (16.11 USD per question); prices and age set typed by hand in `analysis_c.py`; no tipping point for the modified case | Placeholder filled in `analysis.md` §2 (C told). Thresholds of the modified case added: L1 cheaper than L6 if A > 20.0002 USD or E < 62.4988 USD |
+| [`review-C.md`](../td3/review-C.md) | C (Emma, Bart) | A's line L4, with `td3/review_c_check.py` (from the traces and the prices only) | No error of figure: the 8 columns match (65 attempts, 6 failures, 39/59 coverage, known subtotal 0.02735676, total N/A) | Nothing to fix |
 
-Commits: pair A before the review `c19ece690b645028ecac6ce4ad0dc317ccb8ae25`; review A `5944a7d2fc303f96d46bdfaacfd481f1dffcc3b4`. _Other pairs: to fill._
+Commits (full hashes, all on `main`):
+
+| Pair | Work before the review | Review |
+|---|---|---|
+| A | `c19ece690b645028ecac6ce4ad0dc317ccb8ae25` | `5944a7d2fc303f96d46bdfaacfd481f1dffcc3b4` |
+| B | `d4837111b6f9e6222cb94736a1ceaa19f5eb53cf` | `ec0c2d60da93d371fff8f8459c31f8a35e9303db` |
+| C | `d3774152e44fa057e29cef318cae403fe4a92bc5` | `5edad4cc65ad5d0dea53da6e211ed45c815a5830` |
 
 ## 5. Step 5 — The modified case of the day: `gpt-oss-120b` withdrawn
 
-_To fill (pair B), with links to [`td3/modified-case.md`](../td3/modified-case.md) and [`td3/modified-case-table.csv`](../td3/modified-case-table.csv):_
-- the new table;
-- the new decision (L6, 6.250076854 USD per question);
-- the difference line by line;
-- the cost of the withdrawal (6.24977 USD per question).
+_Draft written by pair A from the files of pair B; to validate by pair B._ Details: [`td3/modified-case.md`](../td3/modified-case.md); new table [`td3/modified-case-table.csv`](../td3/modified-case-table.csv) (same columns; the first table is kept as it is).
 
-Pair A checked the 7 lines independently ([`review-A.md`](../td3/review-A.md)).
+**How the fact is applied** (no network call): every call of `gpt-oss-120b` becomes one refused call per question (HTTP 404, no value, no token, cost 0), counted in attempts and access failures. Quorums keep n and k, and the withdrawn member does not vote. L6 keeps its text: an age question gets the 404, `choose()` is asked again without the two `gpt-oss-120b` routes, and since our rule validates no substitute for age, it **abstains**.
+
+| Line | Right / wrong / no answer | Calls / question (USD) | **Total / question (USD)** | Change from the first table |
+|---|---|---:|---:|---|
+| L6 routing rule | 10 / 0 / 10 | 0.000076854 | **6.250076854** | the 10 age questions now abstain |
+| L1 `gpt-oss-20b` alone | 18 / 2 / 0 | 0.000200773 | **10.000200773** | none |
+| L2 `gpt-oss-120b` alone | 0 / 0 / 20 | 0 | **12.5** | every call refused |
+| L5 2-of-3 of the day | 16 / 0 / 4 | N/A | **N/A** (abstentions 2.50) | loses C02, C11, C18, C19 |
+| L4 2-of-3 of TD 2 | 10 / 2 / 8 | N/A | **N/A** (15) | loses C02, C08, C11, C16 |
+| L7 3-of-5 of TD 2 | 11 / 1 / 8 | N/A | **N/A** (10) | loses C09, C16 |
+| L3 day model alone | 18 / 2 / 0 | N/A | **N/A** (10) | none |
+
+**New decision:** L6 stays, its text unchanged, at 6.250076854 USD per question; what changes is that half of the questions (all the age questions) now go to an analyst. L1 answers them but its 2 wrong answers cost 10 USD per question, more than the 6.25 USD of abstentions. L5 cannot be deployed: the day model has no endpoint.
+
+**Cost of the withdrawal:** 6.250076854 − 0.000306844 = **6.24977 USD per question**, almost all of it abstentions (124.995 USD over the 20 questions). The margin is now small: L1 becomes cheaper than L6 if A > 20.0002 USD or if E < 62.4988 USD (`td3/review-B.md`, point 5).
+
+Pair A recomputed the 7 lines and the totals independently and found the same figures ([`review-A.md`](../td3/review-A.md), `python td3/review_a_check.py`).
 
 ## 6. Step 6 — Each figure of slide 3 linked to its evidence
 
-_To fill (pair C), with a link to [`td3/slide3-sources.md`](../td3/slide3-sources.md): who followed the three links, and the result._
+[`td3/slide3-sources.md`](../td3/slide3-sources.md) (pair C) links each of the 18 figures of slide 3 to its file and line, and follows the L6 cost per question down to the tokens (21 calls, lines 191–211 of `td3/cost-per-call-td3.csv`, one call by hand).
+
+**Check by another pair:** Benjamin ZILBER (pair A) followed three links: the L6 cost per question (0.000306844 USD, `td3/configuration-table-td3.csv` line 7), the tipping point (E* = 0.00106071 USD, `td3/analysis.md` §2) and the interval of L6 (0 % to 16.1 %, `td3/analysis.md` §3). Result: **found, 3 of 3**, also in the output of `python td3/analysis_c.py`.
 
 ## 7. Observed facts and hypotheses
 
@@ -119,25 +181,25 @@ _To fill (pair C), with a link to [`td3/slide3-sources.md`](../td3/slide3-source
 
 ## 8. Limits
 
-_To fill (group). At least:_
-- the 20 questions are neither independent nor drawn from real traffic;
-- the reference values exist only on this test bench;
-- the routing rule was written and evaluated on the same 20 questions;
-- the day-model lines are replayed and the 404 calls are derived;
-- E and A are assumptions;
-- the costs are API-equivalent costs, not money spent;
-- 20 questions give no general error rate and no permanent ranking of the models.
+- The 20 questions are neither independent nor drawn from real traffic, and each cell was run once.
+- The reference values exist only on this test bench: in production a new question has no reference to compare with.
+- The routing rule was written from the results on these 20 questions and then evaluated on them: its 0 of 20 is probably optimistic.
+- The day-model lines are replayed (run of 2026-09-25), and the 404 calls of the modified case are derived from our traces, not observed.
+- E and A are assumptions of the sub-group; after the withdrawal, the decision changes if A goes above 20 USD or E below 62.50 USD.
+- The costs are API-equivalent costs at the prices of 2026-12-02, not money spent; a price change moves the tipping points.
+- Lines with `north-mini`, `dots` or the day model have no computable total (N/A): only a known subtotal.
+- 20 questions give no general error rate, no permanent ranking of the models and no error bound guaranteed by a quorum.
+- _Group: add any other limit._
 
 ## 9. Oral
 
 - Time: 16:30, Friday 11 December 2026 (the slot had moved; the oral was given in French).
 - Members present: all six (Benjamin, Antonin, Jean-Walter, Noé, Emma, Bart).
-- Questions asked (4):
+- Questions asked (3):
   1. What is the project for, in general: what is the use of what we measure?
-  2. "Show us an abstention in the CSV files." _To complete: file and line shown._
+  2. "Show us an abstention in the CSV files." We showed `td2/A-quorum/voting-tests-en.csv`, line 10: test T9, a 3-of-5 quorum where one member is unavailable and the four others split 2 against 2, so no value reaches 3 votes and the vote abstains (line 11, the next test, shows a k that is not a strict majority being refused).
   3. If the project were put online, how would we detect and prevent errors?
-  4. _To complete._
-- Assessment: _to complete if communicated._
+- Assessment: not communicated.
 
 ## 10. Contributions
 
