@@ -66,4 +66,4 @@ We recomputed the seven lines from the traces, and B's values match ours on ever
 
 - Nothing in B's files: no figure needed a correction.
 - Points 2 and 3 are conventions, written here and kept as they are.
-- Point 4 is passed to pair C for `td3/analysis.md`.
+- Point 4 is passed to pair C for `td3/analysis.md`. **Fixed** after the review: pair B filled the placeholder (`td3/review-B.md`, section 3). The sentence now reads "internal dashboard of the sales team, E = 100 USD … about 94,000 × E*, so our routing rule (L6) applies", and pair A checked it: 100 / 0.00106071 = 94,276.
