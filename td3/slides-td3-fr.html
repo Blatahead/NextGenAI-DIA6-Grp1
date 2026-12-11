@@ -1,0 +1,175 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>TD 3 · DIA6-G1 · trois slides</title><style>
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #191919; background: #fff; }
+.slide { width: 1280px; height: 720px; padding: 34px 44px 0; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; }
+.slide:last-child { page-break-after: auto; }
+header { border-bottom: 2px solid #0b3d6e; padding-bottom: 12px; margin-bottom: 16px; position: relative; }
+header .num { position: absolute; right: 0; top: 4px; font-size: 13px; color: #666; font-weight: 600; letter-spacing: .5px; }
+h1 { font-size: 27px; color: #0b3d6e; font-weight: 700; padding-right: 70px; line-height: 1.2; }
+.lead { font-size: 15.5px; color: #333; margin-top: 7px; line-height: 1.4; }
+.lead b { color: #0b3d6e; }
+.cols { display: flex; gap: 26px; flex: 1; min-height: 0; }
+.left { flex: 1.72; min-width: 0; }
+.right { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+h2 { font-size: 15px; color: #0b3d6e; margin-bottom: 6px; }
+h2.sec { font-size: 15px; margin-bottom: 10px; } h2.sec span { font-weight: 400; color: #666; font-size: 13px; margin-left: 6px; }
+.card { border: 1px solid rgba(11,11,11,.10); border-left: 4px solid #0b3d6e; border-radius: 6px; padding: 11px 14px; background: #f7f9fb; }
+.card p { font-size: 13.2px; line-height: 1.42; margin-top: 4px; }
+.card.alert { border-left-color: #dc3c3d; background: #fdf4f4; }
+.card.good { border-left-color: #0aac23; background: #f3faf4; }
+.card.check { margin-top: 16px; border-left-color: #0aac23; background: #f3faf4; }
+.small { font-size: 12px !important; color: #555; }
+table.grid { border-collapse: separate; border-spacing: 2px; width: 100%; table-layout: fixed; }
+table.grid th, table.grid td { text-align: center; font-size: 12px; }
+table.grid thead th { color: #666; font-weight: 600; padding-bottom: 1px; }
+table.grid thead th.age { color: #0b3d6e; font-weight: 800; }
+table.grid tr.band th { font-size: 9.5px; height: 12px; color: #0b3d6e; font-weight: 700; }
+table.grid tr.band th.age { border-top: 3px solid #0b3d6e; }
+table.grid th.model { width: 176px; text-align: left; padding-right: 6px; }
+table.grid th.corner { font-weight: 400; color: #999; font-size: 11px; }
+.mname { display: block; font-size: 13px; color: #191919; font-weight: 600; }
+.route { display: block; font-size: 10.5px; color: #777; font-weight: 400; }
+td.c { height: 46px; border-radius: 4px; color: #fff; font-weight: 700; font-size: 17px; }
+td.c.ok { background: #0aac23; }
+td.c.ko { background: #dc3c3d; }
+td.c.na { background: #d9dde2; color: #333; }
+td.c.ab { background: #fbb315; color: #0b0b0b; }
+td.c.agecol { box-shadow: inset 0 0 0 2px rgba(11,61,110,.0); }
+td.score { width: 58px; font-size: 13px; color: #333; }
+td.score b { font-size: 16px; color: #0b3d6e; }
+.legend { font-size: 11.5px; color: #555; margin-top: 9px; line-height: 1.6; }
+.sw { display: inline-block; width: 17px; height: 17px; border-radius: 3px; text-align: center; color: #fff; font-weight: 700; font-size: 11.5px; line-height: 17px; margin: 0 3px 0 8px; vertical-align: -3px; }
+.sw.ok { background: #0aac23; } .sw.ko { background: #dc3c3d; } .sw.na { background: #d9dde2; color: #333; } .sw.ab { background: #fbb315; color: #0b0b0b; }
+.agekey { display: inline-block; width: 18px; height: 0; border-top: 3px solid #0b3d6e; margin: 0 4px 0 8px; vertical-align: 3px; }
+table.prices { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 4px; }
+table.prices th { text-align: left; font-size: 11.5px; color: #666; font-weight: 600; border-bottom: 1px solid #c2c2c2; padding: 3px 4px; }
+table.prices th span { font-weight: 400; }
+table.prices td { padding: 4px 4px; border-bottom: 1px solid #e7e7e7; }
+table.prices td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.prices td.upd { font-weight: 700; color: #0b3d6e; }
+table.prices td.old { color: #888; text-decoration: line-through; }
+table.prices td.na-txt { color: #666; font-size: 11.5px; }
+.barrow { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.blabel { width: 200px; font-size: 13.5px; } .blabel span { display: block; font-size: 11px; color: #777; }
+.bar { flex: 1; display: flex; gap: 2px; height: 40px; }
+.seg { display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 15px; border-radius: 4px; }
+.seg.ok { background: #0aac23; } .seg.ko { background: #dc3c3d; } .seg.ab { background: #fbb315; color: #0b0b0b; }
+.bnum { width: 82px; font-size: 13px; color: #333; font-variant-numeric: tabular-nums; text-align: right; }
+table.strip { margin-top: 22px; }
+table.strip td.c { height: 44px; font-size: 16px; }
+table.cost { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+table.cost th { text-align: left; font-size: 12.5px; color: #333; background: #eaf1f8; padding: 7px 8px; border-bottom: 2px solid #0b3d6e; vertical-align: bottom; }
+table.cost th span { font-weight: 400; color: #666; font-size: 10.5px; }
+table.cost td { padding: 10px 8px; border-bottom: 1px solid #e7e7e7; vertical-align: top; }
+table.cost td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.cost td .sub { display: block; font-size: 11px; color: #777; }
+table.cost td .small { font-size: 10.5px !important; }
+table.cost tr.rec td { background: #f3faf4; }
+table.cost tr.rec td:first-child { border-left: 4px solid #0aac23; }
+table.cost td.tot { font-weight: 700; color: #0b3d6e; }
+.formula { font-size: 11.5px; color: #555; margin-top: 8px; line-height: 1.45; }
+.kpi { border: 1px solid rgba(11,11,11,.10); border-radius: 6px; padding: 10px 14px; background: #f7f9fb; }
+.kpi .k { display: block; font-size: 12px; color: #666; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; }
+.kpi .v { display: block; font-size: 21px; color: #0b3d6e; font-weight: 700; margin: 2px 0 3px; }
+.kpi .t { display: block; font-size: 12.4px; color: #333; line-height: 1.4; }
+.contrast { display: flex; gap: 14px; margin-top: 12px; }
+.contrast div { flex: 1; border: 1px solid rgba(11,11,11,.10); border-radius: 6px; padding: 8px 12px; font-size: 13px; color: #333; background: #f7f9fb; }
+.contrast .big { display: block; font-size: 22px; font-weight: 700; color: #0a7d1c; }
+.contrast .big.bad { color: #b42d2e; }
+footer { margin: auto -44px 0; padding: 9px 44px 11px; font-size: 11px; color: #666; background: #f2f4f7; border-top: 1px solid #e1e5ea; line-height: 1.45; }
+footer b { color: #333; }
+</style></head><body>
+<section class="slide">
+  <header><span class="num">1 / 3</span><h1>Les modèles comparés : 6 modèles × 20 questions</h1>
+  <p class="lead">Tous les échecs sont sur l'âge : <b>28 échecs sur 28</b> tombent sur les 10 questions avec un filtre d'âge ; sur les 10 autres, les 6 modèles ont juste.</p></header>
+  <div class="cols">
+    <div class="left">
+      <table class="grid">
+        <thead><tr><th class="model corner">Question C…</th><th class="">01</th><th class="age">02</th><th class="">03</th><th class="">04</th><th class="">05</th><th class="">06</th><th class="">07</th><th class="age">08</th><th class="age">09</th><th class="age">10</th><th class="age">11</th><th class="">12</th><th class="">13</th><th class="">14</th><th class="age">15</th><th class="age">16</th><th class="age">17</th><th class="age">18</th><th class="age">19</th><th class="">20</th><th class="score">Justes</th></tr>
+        <tr class="band"><th></th><th class=""></th><th class="age">âge</th><th class=""></th><th class=""></th><th class=""></th><th class=""></th><th class=""></th><th class="age">âge</th><th class="age">âge</th><th class="age">âge</th><th class="age">âge</th><th class=""></th><th class=""></th><th class=""></th><th class="age">âge</th><th class="age">âge</th><th class="age">âge</th><th class="age">âge</th><th class="age">âge</th><th class=""></th><th></th></tr></thead>
+        <tbody><tr><th class="model"><span class="mname">gpt-oss-120b</span><span class="route">Groq</span></th><td class="c ok">✓</td><td class="c ok agecol">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok agecol">✓</td><td class="c ok agecol">✓</td><td class="c ok agecol">✓</td><td class="c ok agecol">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok agecol">✓</td><td class="c ok agecol">✓</td><td class="c ok agecol">✓</td><td class="c ok agecol">✓</td><td class="c ok agecol">✓</td><td class="c ok">✓</td><td class="score"><b>20</b>/20</td></tr><tr><th class="model"><span class="mname">gpt-oss-20b</span><span class="route">Groq</span></th><td class="c ok">✓</td><td class="c ko agecol">✗</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok agecol">✓</td><td class="c ok agecol">✓</td><td class="c ok agecol">✓</td><td class="c ko agecol">✗</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok agecol">✓</td><td class="c ok agecol">✓</td><td class="c ok agecol">✓</td><td class="c ok agecol">✓</td><td class="c ok agecol">✓</td><td class="c ok">✓</td><td class="score"><b>18</b>/20</td></tr><tr><th class="model"><span class="mname">qwen3.8-27b</span><span class="route">Groq</span></th><td class="c ok">✓</td><td class="c ok agecol">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok agecol">✓</td><td class="c ko agecol">✗</td><td class="c ko agecol">✗</td><td class="c ok agecol">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ko agecol">✗</td><td class="c ko agecol">✗</td><td class="c ko agecol">✗</td><td class="c na agecol">–</td><td class="c na agecol">–</td><td class="c ok">✓</td><td class="score"><b>13</b>/20</td></tr><tr><th class="model"><span class="mname">north-mini-code:free</span><span class="route">OpenRouter</span></th><td class="c ok">✓</td><td class="c na agecol">–</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ko agecol">✗</td><td class="c ko agecol">✗</td><td class="c ko agecol">✗</td><td class="c ko agecol">✗</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ko agecol">✗</td><td class="c ok agecol">✓</td><td class="c ko agecol">✗</td><td class="c ko agecol">✗</td><td class="c ko agecol">✗</td><td class="c ok">✓</td><td class="score"><b>11</b>/20</td></tr><tr><th class="model"><span class="mname">dots-3-note-preview:free</span><span class="route">OpenRouter</span></th><td class="c ok">✓</td><td class="c ko agecol">✗</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok agecol">✓</td><td class="c ok agecol">✓</td><td class="c ko agecol">✗</td><td class="c ko agecol">✗</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ko agecol">✗</td><td class="c ko agecol">✗</td><td class="c na agecol">–</td><td class="c ko agecol">✗</td><td class="c ko agecol">✗</td><td class="c ok">✓</td><td class="score"><b>12</b>/20</td></tr><tr><th class="model"><span class="mname">ling-3.0-flash-sante:free</span><span class="route">modèle du jour, rejoué</span></th><td class="c ok">✓</td><td class="c ok agecol">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok agecol">✓</td><td class="c ok agecol">✓</td><td class="c ok agecol">✓</td><td class="c ok agecol">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok agecol">✓</td><td class="c ok agecol">✓</td><td class="c ok agecol">✓</td><td class="c ko agecol">✗</td><td class="c ko agecol">✗</td><td class="c ok">✓</td><td class="score"><b>18</b>/20</td></tr></tbody>
+      </table>
+      <div class="contrast"><div><span class="big">60 / 60</span> cellules justes sur les questions <b>sans âge</b></div><div><span class="big bad">32 / 60</span> cellules justes sur les questions <b>avec âge</b></div></div>
+      <p class="legend"><span class="sw ok">✓</span> juste <span class="sw ko">✗</span> valeur fausse <span class="sw na">–</span> pas de valeur (SQL invalide ou refusé, appel non abouti) · <span class="agekey"></span> question avec filtre d'âge · dernière tentative de chaque cellule</p>
+    </div>
+    <div class="right">
+      <div class="card">
+        <h2>Cause des échecs</h2>
+        <p>Le calcul de l'âge : âge à une date de référence (C02, C08, C09, C11), âge au moment de la commande (C10), et les questions combinées avec l'âge (C15–C19).</p>
+        <p class="small">Échecs par modèle : gpt-oss-20b 2, qwen 7, north-mini 9, dots 8, modèle du jour 2, gpt-oss-120b 0.</p>
+      </div>
+      <div class="card">
+        <h2>Prix datés des routes payantes</h2>
+        <table class="prices"><thead><tr><th>Modèle</th><th>2026-12-02<br><span>entrée / sortie</span></th><th>kit 2026-10-05</th></tr></thead>
+        <tbody><tr><td>gpt-oss-120b</td><td class="num upd">0.33 / 0.71</td><td class="num old">0.15 / 0.60</td></tr><tr><td>gpt-oss-20b</td><td class="num upd">0.17 / 0.36</td><td class="num old">0.075 / 0.30</td></tr><tr><td>qwen3.8-27b</td><td class="num">0.80 / 4.00</td><td class="num old">inchangé</td></tr><tr><td>north-mini-code:free</td><td colspan="2" class="na-txt">N/A : pas de route payante du même modèle</td></tr><tr><td>dots-3-note-preview:free</td><td colspan="2" class="na-txt">N/A : pas de route payante du même modèle</td></tr><tr><td>ling-3.0-flash-sante:free</td><td colspan="2" class="na-txt">N/A : aucun point d'accès</td></tr></tbody></table>
+        <p class="small">USD HT par million de tokens · Groq Developer · source console.groq.com/docs/models</p>
+      </div>
+    </div>
+  </div>
+  <footer>Sources : td1/traces-td1.csv (5 modèles, réel, 21/10/2026) · td3/traces-day-model.csv (rejoué, run du 2026-09-25) · td1/reference-td1.csv · td3/day-prices.csv</footer>
+</section>
+<section class="slide">
+  <header><span class="num">2 / 3</span><h1>Le vote, avec et sans le modèle du jour</h1>
+  <p class="lead">Un consensus n'est pas une preuve : sur C10, trois modèles s'accordent sur la même valeur fausse, et le vote l'accepte.</p></header>
+  <div class="cols">
+    <div class="left">
+      <h2 class="sec">Décisions du vote sur les 20 questions <span>justes / faux / sans réponse</span></h2>
+      <div class="barrow"><div class="blabel"><b>2-de-3 du TD 2</b><span>gpt-oss-120b, north-mini, qwen</span></div><div class="bar"><div class="seg ok" style="flex:14">14</div><div class="seg ko" style="flex:2">2</div><div class="seg ab" style="flex:4">4</div></div><div class="bnum">14 / 2 / 4</div></div>
+      <div class="barrow"><div class="blabel"><b>2-de-3 du jour</b><span>gpt-oss-120b, gpt-oss-20b, modèle du jour</span></div><div class="bar"><div class="seg ok" style="flex:20">20</div></div><div class="bnum">20 / 0 / 0</div></div>
+      <div class="barrow"><div class="blabel"><b>3-de-5 du TD 2</b><span>les 5 modèles du TD 1</span></div><div class="bar"><div class="seg ok" style="flex:13">13</div><div class="seg ko" style="flex:1">1</div><div class="seg ab" style="flex:6">6</div></div><div class="bnum">13 / 1 / 6</div></div>
+      <table class="grid strip">
+        <thead><tr><th class="model corner">Question C…</th><th class="">01</th><th class="age">02</th><th class="">03</th><th class="">04</th><th class="">05</th><th class="">06</th><th class="">07</th><th class="age">08</th><th class="age">09</th><th class="age">10</th><th class="age">11</th><th class="">12</th><th class="">13</th><th class="">14</th><th class="age">15</th><th class="age">16</th><th class="age">17</th><th class="age">18</th><th class="age">19</th><th class="">20</th></tr></thead>
+        <tbody><tr><th class="model"><span class="mname">sans modèle du jour</span><span class="route">2-de-3 TD 2</span></th><td class="c ok">✓</td><td class="c ok agecol">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok agecol">✓</td><td class="c ko agecol">✗</td><td class="c ko agecol">✗</td><td class="c ok agecol">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ab agecol">?</td><td class="c ok agecol">✓</td><td class="c ab agecol">?</td><td class="c ab agecol">?</td><td class="c ab agecol">?</td><td class="c ok">✓</td></tr>
+        <tr><th class="model"><span class="mname">avec modèle du jour</span><span class="route">2-de-3 du jour</span></th><td class="c ok">✓</td><td class="c ok agecol">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok agecol">✓</td><td class="c ok agecol">✓</td><td class="c ok agecol">✓</td><td class="c ok agecol">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok agecol">✓</td><td class="c ok agecol">✓</td><td class="c ok agecol">✓</td><td class="c ok agecol">✓</td><td class="c ok agecol">✓</td><td class="c ok">✓</td></tr></tbody>
+      </table>
+      <p class="legend"><span class="sw ok">✓</span> consensus juste <span class="sw ko">✗</span> consensus faux <span class="sw ab">?</span> abstention : aucune valeur n'atteint k = 2 · un membre sans valeur reste dans n et ne vote pas · une abstention n'est pas une erreur détectée</p>
+    </div>
+    <div class="right">
+      <div class="card alert">
+        <h2>Le consensus faux de C10</h2>
+        <p>Âge au moment de la commande. Référence : <b>558 980</b> centimes.</p>
+        <p>qwen3.8-27b, north-mini-code:free, dots-3-note-preview:free renvoient tous <b>119 410</b> : la même erreur de logique, écrite trois fois. 59 lignes de commande sur 73 sont manquées, soit 439 570 centimes.</p>
+        <p>Cette valeur gagne le 2-de-3 <b>et</b> le 3-de-5. Avec le modèle du jour, le panel est juste (3 votes), mais seulement parce que ce modèle a juste sur C10 : le vote ne corrige pas l'âge.</p>
+      </div>
+      <div class="card good">
+        <h2>Ce qui l'aurait détecté, sans vote ni référence</h2>
+        <p><b>Fixture de bord</b> : un client inventé, né le 2000-06-15. La valeur attendue par construction est 110 centimes ; les trois requêtes d'accord donnent 10.</p>
+        <p><b>Invariant de partition</b> : le filtre d'âge sommé sur les âges 0 à 130 doit redonner toutes les commandes, 2 826 250 centimes ; le filtre partagé donne 907 310.</p>
+      </div>
+    </div>
+  </div>
+  <footer>Sources : vote_k_sur_n (kit/skeleton-multi-llm-en.py) sur td1/traces-td1.csv + td3/traces-day-model.csv (rejoué) · td3/configuration-table-td3.csv lignes L4, L5, L7 · td2/B-consensus/td2-wrong-consensus-run.txt (fixture : données inventées, construites pour le test)</footer>
+</section>
+<section class="slide">
+  <header><span class="num">3 / 3</span><h1>Recommandation pour un tableau de bord interne : la règle de routage (L6)</h1>
+  <p class="lead">Cas d'usage : les chiffres de vente lus par l'équipe commerciale, ni montrés à un client ni payés. Coût d'une erreur <b>E = 100 USD</b> (2 h d'analyste à 50 USD) ; coût d'une abstention <b>A = 12.50 USD</b> (15 min de SQL écrit à la main). Ce sont des hypothèses du sous-groupe, pas des mesures.</p></header>
+  <div class="cols">
+    <div class="left">
+      <table class="cost">
+        <thead><tr><th>Configuration</th><th>Dépense réelle<br><span>USD / question</span></th><th>Équivalent API<br><span>USD HT / question · prix 2026-12-02</span></th><th>Faux</th><th>Sans réponse</th><th>Total<br><span>USD / question</span></th></tr></thead>
+        <tbody>
+          <tr class="rec"><td><b>L6 règle de routage</b><span class="sub">sans âge → gpt-oss-20b · âge → gpt-oss-120b</span></td><td class="num">0</td><td class="num">0.000306844</td><td class="num">0 sur 20</td><td class="num">0 sur 20</td><td class="num tot">0.000306844</td></tr>
+          <tr class=""><td><b>L2 gpt-oss-120b seul</b><span class="sub"></span></td><td class="num">0</td><td class="num">0.000377358</td><td class="num">0 sur 20</td><td class="num">0 sur 20</td><td class="num tot">0.000377358</td></tr>
+          <tr class=""><td><b>L1 gpt-oss-20b seul</b><span class="sub"></span></td><td class="num">0</td><td class="num">0.000200773</td><td class="num">2 sur 20</td><td class="num">0 sur 20</td><td class="num tot">10.000200773</td></tr>
+          <tr class=""><td><b>L5 2-de-3 du jour</b><span class="sub">le modèle du jour n'a aucun point d'accès</span></td><td class="num">0</td><td class="num">N/A <span class="small">(partie connue ≥ 0.000578131)</span></td><td class="num">0 sur 20</td><td class="num">0 sur 20</td><td class="num tot">N/A</td></tr>
+        </tbody>
+      </table>
+      <p class="formula">Total = appels / question + (faux / 20) × E + (sans réponse / 20) × A · la dépense réelle (plans gratuits, preuve dans le tableau) et l'équivalent API ne s'additionnent jamais.</p>
+      <div class="card check">
+        <h2>Le contrôle qui accompagne L6</h2>
+        <p>Le SQL s'exécute en lecture seule dans le bac à sable, et le résultat doit être un entier. Sur chaque question d'âge, la fixture de bord et l'invariant de partition s'appliquent aussi. Tout échec devient une abstention, traitée par un analyste. Pour un chiffre client ou un paiement, il faudrait un quorum ou la requête de référence avec une revue humaine.</p>
+      </div>
+    </div>
+    <div class="right">
+      <div class="kpi"><span class="k">Point de bascule L1 / L6</span><span class="v">E* = 0.00106 USD</span>
+        <span class="t">En dessous, gpt-oss-20b seul coûte moins ; au-dessus, la règle L6. Avec E = 100 USD, nous sommes très au-dessus. Entre L2 et L6 (0 faux chacun), c'est le prix qui bouge : L2 ne gagne que si le prix de gpt-oss-20b est multiplié par 1.92.</span></div>
+      <div class="kpi"><span class="k">Intervalle à 95 % (Wilson, n = 20)</span><span class="v">0 faux sur 20 → 0 % à 16.1 %</span>
+        <span class="t">À la borne haute, les erreurs de L6 coûteraient 16.11 USD par question, plus que L1 observé (10 USD, 2 sur 20 : 2.8 % à 30.1 %). C'est le contrôle qui tient la décision, pas le 0 sur 20 seul.</span></div>
+      <div class="kpi"><span class="k">Cas modifié : gpt-oss-120b retiré</span><span class="v">L6 → 6.250076854 USD / question</span>
+        <span class="t">L6 s'abstient sur les 10 questions d'âge. Le retrait coûte 6.24977001 USD par question ; la recommandation reste L6.</span></div>
+    </div>
+  </div>
+  <footer><b>Ce que ce travail ne couvre pas</b> : 20 questions, une exécution chacune, pas tirées du trafic réel ; des références qui n'existent que sur ce banc ; une règle écrite et testée sur les mêmes questions ; le modèle du jour rejoué ; E et A supposés ; des coûts en équivalent API, pas une dépense. Chaque chiffre est relié à sa preuve dans td3/slide3-sources.md.</footer>
+</section></body></html>

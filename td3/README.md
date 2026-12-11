@@ -15,6 +15,7 @@ Report: [`reports/td3.md`](../reports/td3.md). No new network call: everything r
 | `decision.md` | Step 2: outcomes checked against A's table, use case, total cost per question, recommendation and its check | B (Jean-Walter, Noé) |
 | `decision_b.py`, `decision-b-output.txt` | Steps 2 and 5: script that checks A's outcomes (independent read of the traces, `vote_k_sur_n`), computes the costs and builds the modified table; its printout | B |
 | `slides-B.md` | The 3 slides (Marp Markdown) | B |
+| `slides-td3-fr.pdf`, `slides-td3-fr.html`, `build_slides_td3.py` | The same 3 slides, in French, for the oral (16:9 PDF). Every figure is read from the traces and tables of the repository by `python td3/build_slides_td3.py`, which writes the HTML; the PDF is that HTML printed with Chrome (`--headless --print-to-pdf`). The figures of slide 3 are those of `slide3-sources.md` | A |
 | `modified-case.md`, `modified-case-table.csv` | Step 5: modified case (`gpt-oss-120b` withdrawn), new table, new decision, difference line by line | B |
 | `analysis.md` | Step 3: tipping point, uncertainty, limits | C (Emma, Bart) |
 | `review-A.md`, `review-B.md`, `review-C.md` | Step 4: cross-review | A, B, C |
