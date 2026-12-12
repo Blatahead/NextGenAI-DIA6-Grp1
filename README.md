@@ -106,10 +106,13 @@ _Exact commands actually run (per operator, with dates) are recorded in `td1/not
 | TD | Commit (full hash) | Report | Tag |
 |---|---|---|---|
 | TD 1 | `cad29357833f4de647db8197a11313f735699e7c` | [`reports/td1.md`](https://github.com/Blatahead/NextGenAI-DIA6-Grp1/blob/cad29357833f4de647db8197a11313f735699e7c/reports/td1.md) | `td1-submission` |
-| TD 2 | | | |
-| TD 3 | | | |
+| TD 2 | `a36c1a0854f2f4742bf3c8460f395f3c41921189` | [`reports/td2.md`](https://github.com/Blatahead/NextGenAI-DIA6-Grp1/blob/a36c1a0854f2f4742bf3c8460f395f3c41921189/reports/td2.md) | — |
+| TD 3 | _last commit of `main` after 13 Dec 2026, 23:59_ | [`reports/td3.md`](reports/td3.md) | — |
+
+TD 2 and TD 3 have no Moodle hand-in: the commit given is the last commit of `main` for that TD (TD 2: merge of pull request #26, 18 Nov 2026).
 
 ## Status
 
-- TD 1: _in progress_ — completed work and open blocks are listed in `reports/td1.md`.
+- TD 1: done — report `reports/td1.md`, submitted at tag `td1-submission`.
+- TD 2: done — report `reports/td2.md`.
 - TD 3: session and oral done on 11 Dec 2026; report `reports/td3.md` to finish by 13 Dec 2026, 23:59 (open blocks marked _to fill_).
