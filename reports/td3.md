@@ -69,7 +69,7 @@ The full calculation is in [`td3/README.md`](../td3/README.md). With the kit pri
 
 ## 2. Step 2 — The outcomes and the decision (Pair B)
 
-_Draft written by pair A from the files of pair B; to validate by pair B._ Details: [`td3/decision.md`](../td3/decision.md); every figure is printed by `python td3/decision_b.py` ([`td3/decision-b-output.txt`](../td3/decision-b-output.txt)).
+Details: [`td3/decision.md`](../td3/decision.md); every figure is printed by `python td3/decision_b.py` ([`td3/decision-b-output.txt`](../td3/decision-b-output.txt)).
 
 ### 2.1 Outcomes checked
 `td3/decision_b.py` reads the traces on its own (last attempt of each model on each question), applies our `vote_k_sur_n` to the quorums and `choose()` to L6, and compares each count with A's table. It stops on an `assert` if one count differs. **No discrepancy with pair A** on any of the 7 lines. Every failure of every model, the day model included, is on a question with an age filter.
@@ -106,7 +106,15 @@ Total per question = calls per question + (wrong / 20) × E + (no answer / 20) �
 [`td3/slides-B.md`](../td3/slides-B.md) (Marp): 1. who answers what, 6 models × 20 questions; 2. what the vote decides, with and without the day model; 3. the decision for the internal sales dashboard. The French version used at the oral is [`td3/slides-td3-fr.pdf`](../td3/slides-td3-fr.pdf), rebuilt from the repository by `python td3/build_slides_td3.py`.
 
 ### 2.6 What worked, what failed
-_To fill (pair B)._
+- **What worked:**
+  - `td3/decision_b.py` rebuilt the 7 lines from the traces on its own and stops on an `assert` if one count differs from A's table: no discrepancy, so the decision rests on checked counts, not on copied ones.
+  - The same script writes the modified table, so Step 5 was a re-run with the withdrawal applied, not a second hand-made table. Pair A recomputed both tables independently and found the same figures ([`review-A.md`](../td3/review-A.md)).
+  - Our review of C ([`review-B.md`](../td3/review-B.md)) took the costs from A's per-call file instead of C's script: the tipping points and intervals of C matched at the precision C gives.
+- **What failed or was corrected:**
+  - `td3/analysis.md` §2 still held the placeholder for our use case and E ("_[use case and E from pair B …]_"), flagged by A and by us. We filled it during review B (internal sales dashboard, E = 100 USD, about 94,000 × E*, so L6 applies) and told pair C.
+  - C's analysis was written before Step 5 and had no tipping point for the modified case. We added both thresholds (L1 cheaper than L6 if A > 20.0002 USD or E < 62.4988 USD) to `review-B.md` and to `modified-case.md` §4, which until then gave only A > 20 USD.
+  - The report skeleton was not yet on `main` when our files were done, so pair A drafted §2 and §5 from them. We re-read both against `decision.md`, `modified-case.md` and `decision-b-output.txt` and kept them as they are.
+  - E and A remain assumptions of the sub-group (§8); after the withdrawal the margin of the decision is small (×1.6 on E instead of ×94,000)._
 
 ## 3. Step 3 — The analysis (Pair C)
 
@@ -147,7 +155,7 @@ Commits (full hashes, all on `main`):
 
 ## 5. Step 5 — The modified case of the day: `gpt-oss-120b` withdrawn
 
-_Draft written by pair A from the files of pair B; to validate by pair B._ Details: [`td3/modified-case.md`](../td3/modified-case.md); new table [`td3/modified-case-table.csv`](../td3/modified-case-table.csv) (same columns; the first table is kept as it is).
+Details: [`td3/modified-case.md`](../td3/modified-case.md); new table [`td3/modified-case-table.csv`](../td3/modified-case-table.csv) (same columns; the first table is kept as it is).
 
 **How the fact is applied** (no network call): every call of `gpt-oss-120b` becomes one refused call per question (HTTP 404, no value, no token, cost 0), counted in attempts and access failures. Quorums keep n and k, and the withdrawn member does not vote. L6 keeps its text: an age question gets the 404, `choose()` is asked again without the two `gpt-oss-120b` routes, and since our rule validates no substitute for age, it **abstains**.
 
@@ -207,8 +215,8 @@ Pair A recomputed the 7 lines and the totals independently and found the same fi
 |---|---|---|---|
 | Benjamin | A | Step 1 done together with Antonin on one computer (commits from Benjamin's account): data of the day copied, configuration table and cost of every call, call computed by hand, kit template updated; review A (independent recomputation of B's decision and modified table) | `td3/build_table_td3.py`, `td3/configuration-table-td3.csv`, `td3/cost-per-call-td3.csv`, `td3/README.md`, `td3/review-A.md`, `td3/review_a_check.py` |
 | Antonin | A | Same work as Benjamin, on the same computer | same as Benjamin |
-| Jean-Walter | B | _to fill (pair B)_ | `td3/decision.md`, `td3/decision_b.py`, `td3/slides-B.md`, `td3/modified-case.md`, `td3/modified-case-table.csv`, `td3/review-B.md` |
-| Noé | B | _to fill (pair B)_ | same |
+| Jean-Walter | B | Steps 2 and 5 and review B done together with Noé on one computer (commits from Noé's account): outcomes of A's table checked from the traces, use case with E and A, total per question, recommendation with its check, three slides; modified case (new table, new decision, line-by-line difference, cost of the withdrawal); review B (independent recomputation of C's tipping points and intervals, placeholder of `analysis.md` filled, thresholds of the modified case added) | `td3/decision.md`, `td3/decision_b.py`, `td3/slides-B.md`, `td3/modified-case.md`, `td3/modified-case-table.csv`, `td3/review-B.md` |
+| Noé | B | Same work as Jean-Walter, on the same computer | same as Jean-Walter |
 | Emma | C | _to fill (pair C)_ | `td3/analysis.md`, `td3/analysis_c.py`, `td3/slide3-sources.md`, `td3/review-C.md` |
 | Bart | C | _to fill (pair C)_ | same |
 
