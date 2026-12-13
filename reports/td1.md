@@ -72,8 +72,6 @@ No `Retry-After` value is stored in the traces. Details and timestamps: `td1/not
 - OpenRouter models C and E: no paid route of the exact same model is documented (free route only), so prices are N/A with the reason.
 - Source rule, applied to all rows: **public index from the course portfolio** (`portefeuille-modeles-2026-09-28.csv`, one scale and one date for every model: A 11.6, B 9, D 33.7; C and E are absent, so N/A). **Prices from the portfolio when it lists a paid route of the same model** (A: OpenRouter, 0.15 / 0.60 USD per M tokens); otherwise from the provider's documentation, with source and date (B and D: Groq on-demand, read 21 Oct: 0.075 / 0.30 and 0.80 / 4.00).
 
-## 6. Next steps and help needed
-
 ## 8. Limitations
 
 - One sample per model and question (temperature 0): no variability measured, no general error rate.
