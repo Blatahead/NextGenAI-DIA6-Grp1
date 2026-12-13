@@ -118,7 +118,7 @@ Total per question = calls per question + (wrong / 20) × E + (no answer / 20) �
 
 ## 3. Step 3 — The analysis (Pair C)
 
-_Draft written by pair A from the files of pair C; to validate by pair C._ Details: [`td3/analysis.md`](../td3/analysis.md); every figure is printed by `python td3/analysis_c.py`.
+Details: [`td3/analysis.md`](../td3/analysis.md); every figure is printed by `python td3/analysis_c.py`.
 
 ### 3.1 Tipping points
 - **L1 against L6, the cost of an error moves.** L6 costs 0.000106071 USD more per question and avoids 2 wrong answers out of 20; neither line abstains, so A cancels out. 2/20 × E = 0.000106071 gives **E* = 0.00106071 USD**. Our E (100 USD) is about 94,000 × E*, so L6 applies.
@@ -135,7 +135,15 @@ _Draft written by pair A from the files of pair C; to validate by pair C._ Detai
 Read again at the upper bound: if L6 is at 16.1 % while L1 stays at its observed 10 %, L1 is cheaper whatever E is, and the recommendation does not hold. If both are at their upper bound, L6 stays cheaper when E is above 0.00076 USD. The two intervals overlap: twenty questions do not prove that L6 makes fewer errors than L1. This is why the decision keeps its check (§2.4) and asks for a new measurement on more questions.
 
 ### 3.3 What worked, what failed
-_To fill (pair C)._
+- **What worked:**
+  - `td3/analysis_c.py` prints every figure of the analysis from the TD 1 traces and the prices of the day; its three costs per question are identical to A's table.
+  - Pair B recomputed the tipping points and intervals from A's per-call file, without our script: no difference ([`review-B.md`](../td3/review-B.md)).
+  - L2 and L6 both have 0 wrong answers, so the cost of an error could not separate them: we moved the price of `gpt-oss-20b` instead.
+- **What failed or was corrected:**
+  - We wrote the analysis before pair B's decision was on `main`, so the sentence on our use case stayed a placeholder. Pair A flagged it and pair B filled it during review B.
+  - For the same reason the analysis has no tipping point for the modified case; pair B added both thresholds (`review-B.md`, point 5).
+  - The prices and the list of age questions are typed by hand in `analysis_c.py`. They match the data of the day, but the script would not follow a new price file or a new rule. Left as it is and noted.
+  - At the upper bound of L6 (16.1 %) against the observed rate of L1, the recommendation does not hold: our twenty questions cannot settle it, only the check and more questions can.
 
 ## 4. Step 4 — The cross-review
 
@@ -217,8 +225,8 @@ Pair A recomputed the 7 lines and the totals independently and found the same fi
 | Antonin | A | Same work as Benjamin, on the same computer | same as Benjamin |
 | Jean-Walter | B | Steps 2 and 5 and review B done together with Noé on one computer (commits from Noé's account): outcomes of A's table checked from the traces, use case with E and A, total per question, recommendation with its check, three slides; modified case (new table, new decision, line-by-line difference, cost of the withdrawal); review B (independent recomputation of C's tipping points and intervals, placeholder of `analysis.md` filled, thresholds of the modified case added) | `td3/decision.md`, `td3/decision_b.py`, `td3/slides-B.md`, `td3/modified-case.md`, `td3/modified-case-table.csv`, `td3/review-B.md` |
 | Noé | B | Same work as Jean-Walter, on the same computer | same as Jean-Walter |
-| Emma | C | _to fill (pair C)_ | `td3/analysis.md`, `td3/analysis_c.py`, `td3/slide3-sources.md`, `td3/review-C.md` |
-| Bart | C | _to fill (pair C)_ | same |
+| Emma | C | Steps 3 and 6 and review C done together with Bart (commits from Bart's account): tipping points, 95 % intervals and limits; sources of the figures of slide 3; review C (independent recomputation of A's line L4) | `td3/analysis.md`, `td3/analysis_c.py`, `td3/slide3-sources.md`, `td3/review-C.md`, `td3/review_c_check.py` |
+| Bart | C | Same work, done together with Emma | same as Emma |
 
 ## 11. AI assistance
 
