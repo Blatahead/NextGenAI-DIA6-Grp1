@@ -304,7 +304,13 @@ Order of the decisions in our `choose`: (1) only resources validated on the requ
 
 ## 4. Plenary
 
-_To fill after 17:15._
+What the sub-group brought to the plenary (17:15 to 17:30):
+
+- **Our wrong consensus: C10.** `north-mini`, `qwen` and `dots` return the same wrong value, 119410 instead of 558980. The 2-of-3 panel accepts it, and so does the 3-of-5 quorum. The SQL root cause, the delta (439570) and the two checks that catch it (boundary fixture, partition invariant) are in section 2.
+- **Our routing rule** (section 3): `gpt-oss-20b` on questions without age, `gpt-oss-120b` on questions with age. Stronger checks apply when a figure is shown to a customer or triggers a payout.
+- **The questions where no free model is enough on its own:** the 10 age questions (C02, C08–C11, C15–C19). Only `gpt-oss-120b` is right on all of them, and no free substitute is validated. These questions set the price of checking in TD 3.
+
+The details of the session (who presented, the comparison with the rules of the other sub-groups, the questions asked) were not recorded.
 
 ## 5. Contributions
 
