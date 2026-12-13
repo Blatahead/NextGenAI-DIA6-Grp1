@@ -114,7 +114,7 @@ Total per question = calls per question + (wrong / 20) × E + (no answer / 20) �
   - `td3/analysis.md` §2 still held the placeholder for our use case and E ("_[use case and E from pair B …]_"), flagged by A and by us. We filled it during review B (internal sales dashboard, E = 100 USD, about 94,000 × E*, so L6 applies) and told pair C.
   - C's analysis was written before Step 5 and had no tipping point for the modified case. We added both thresholds (L1 cheaper than L6 if A > 20.0002 USD or E < 62.4988 USD) to `review-B.md` and to `modified-case.md` §4, which until then gave only A > 20 USD.
   - The report skeleton was not yet on `main` when our files were done, so pair A drafted §2 and §5 from them. We re-read both against `decision.md`, `modified-case.md` and `decision-b-output.txt` and kept them as they are.
-  - E and A remain assumptions of the sub-group (§8); after the withdrawal the margin of the decision is small (×1.6 on E instead of ×94,000)._
+  - E and A remain assumptions of the sub-group (§8); after the withdrawal the margin of the decision is small (×1.6 on E instead of ×94,000).
 
 ## 3. Step 3 — The analysis (Pair C)
 
@@ -193,7 +193,18 @@ Pair A recomputed the 7 lines and the totals independently and found the same fi
 
 - **Observed:** every failure of every model, the day model included, is on a question with an age filter (28 failures, `td3/slides-B.md` slide 1).
 - **Observed:** L5 is 20 of 20 even though the day model alone is wrong on C18 and C19, because `gpt-oss-120b` and `gpt-oss-20b` agree there.
-- **Hypothesis:** _to fill (cause of the age errors; why the errors of `gpt-oss-20b` and of the day model fall on different questions)._
+- **Observed:** in TD 1, 26 of the 50 cells with an age filter failed and 0 of the 50 cells without one (`td1/model-question-comparison-en.csv`, 5 models × 20 questions). With the 2 errors of the day model, this gives the 28 failures of slide 1.
+- **Observed:** the day model returns on C18 and C19 exactly the wrong values of `dots` in TD 1: 25290 and 0 (`td3/traces-day-model.csv`; `td1/model-question-comparison-en.csv` lines 99 and 100). Its SQL keeps only the orders placed on the 25th birthday (C18), and only the customers born exactly 25 years before the reference date (C19).
+
+Hypotheses of the sub-group (all six members), not tested:
+
+1. **The age errors come from turning "exactly 25 years old" into a filter on the birth date.** A question without age only needs a date range and a sum, and every model gets these right. A question with age needs a window of birth dates whose bounds depend on a reference date or on each order date. This is where the SQL of every failing model goes wrong. _To test:_ give the models the formula of the completed age in the prompt, and see whether the age errors disappear.
+2. **The models do not make the same mistake.**
+   - `gpt-oss-20b` gets the arithmetic of the window wrong: 1 year subtracted instead of 25 on C02, a 5-year range on C11 (`td1/model-question-comparison-en.csv` lines 23 and 32).
+   - The day model (and `dots`) reads "exactly 25" as "a birthday on that day".
+   - The two readings fail on different questions (C02 and C11 against C18 and C19) and give different wrong values. In L5, `gpt-oss-120b` always agrees with whichever of the two is right, so the vote stays at 20 of 20. _To test:_ run each model several times on the same question. A reading that comes back every time is a habit of the model; a reading that changes is chance.
+3. **The vote does not protect against a shared reading.** On C10, `north-mini`, `qwen` and `dots` all return 119410 (TD 2 wrong consensus), with three different SQL queries that all leave out the same customers (`td1/model-question-comparison-en.csv`, explanations of C10). When several models share one reading of the question, the quorum turns the error into a consensus. Only a check that does not depend on the models (boundary fixture, partition invariant, TD 2) catches it. _To test:_ count, over more questions, how often two members of a panel return the same wrong value.
+4. **The day model and `dots` may share the same base or the same training data**, given their identical wrong values on C18 and C19. Two questions are not enough to say so. _To test:_ compare their answers on the other age questions.
 
 ## 8. Limits
 
@@ -205,7 +216,6 @@ Pair A recomputed the 7 lines and the totals independently and found the same fi
 - The costs are API-equivalent costs at the prices of 2026-12-02, not money spent; a price change moves the tipping points.
 - Lines with `north-mini`, `dots` or the day model have no computable total (N/A): only a known subtotal.
 - 20 questions give no general error rate, no permanent ranking of the models and no error bound guaranteed by a quorum.
-- _Group: add any other limit._
 
 ## 9. Oral
 
@@ -230,8 +240,23 @@ Pair A recomputed the 7 lines and the totals independently and found the same fi
 
 ## 11. AI assistance
 
-_To fill (group): declared use of AI assistance for TD 3, with a link to [`prompts-en.md`](../prompts-en.md) section 3._
+We used Claude Code as a coding assistant, not as a source of figures. The risk is the same as in our TD: a fluent answer can be wrong. So we applied to the AI the rule we apply to the models: every figure it helped produce is printed by a script that reads the traces, and every script was checked by another pair that did not use it (§4). The full log, one row per request, is in [`prompts-en.md`](../prompts-en.md), section 3 (rows dated 2026-12-11 to 2026-12-13).
+
+| Member | Tool | Entries | Main uses |
+|---|---|---:|---|
+| Benjamin, with Antonin (same computer) | Claude Code | 2 | French slides of the oral (`td3/build_slides_td3.py`); explanations of the TD |
+| Jean-Walter and Noé (same computer) | Claude Code | 4 | `td3/decision_b.py`, `td3/review_b_check.py`; drafts of `decision.md`, `modified-case.md`, `slides-B.md`; preparation of the oral; check of §2 and §5 of this report |
+| Bart, with Emma (same computer) | Claude Code | 2 | `td3/analysis_c.py`, `analysis.md`; `td3/review_c_check.py`, `review-C.md`, `slide3-sources.md`; check of §3 of this report |
+
+The pairs worked on one computer each, so some members have no row of their own.
 
 ## 12. Next steps
 
-_To fill (group)._
+1. **More questions, from real traffic**, each run several times, to get error rates whose intervals no longer overlap (§3.2).
+2. **Test the hypotheses of §7**: give the completed-age formula in the prompt; run the same model several times on the same question.
+3. **Implement the check of §2.4 in code** (sandbox, boundary fixture, partition invariant) and run it on every age question before a figure is shown.
+4. **In production:**
+   - log the route, model, SQL and value of every figure;
+   - check a sample by hand each week;
+   - raise an alert when a model is withdrawn or a price changes, and re-run the table and the tipping points (`td3/build_table_td3.py` with the new `day-prices.csv`).
+5. **Validate a second model for age**, so that a withdrawal like that of `gpt-oss-120b` no longer sends half of the questions to an analyst (6.25 USD per question).

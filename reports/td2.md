@@ -314,12 +314,20 @@ _To fill after 17:15._
 | Antonin | A | Step 1 done together with Benjamin on one computer (same work and files) | same as Benjamin |
 | Jean-Walter | B | Step 2, done jointly: search of the shared wrong values in the 100 cells, 2-of-3 and 3-of-5 verdicts, SQL root cause of C10, row-level and customer-level delta on `kit/data/boutique.sqlite`, independent checks (boundary fixture, partition invariant), empty-selection analysis of the shared 0, DEMO-VOTE; section 2 of this report | `td2/B-consensus/wrong-consensus-td2.py`, `td2/B-consensus/td2-wrong-consensus-run.txt`, section 2 |
 | Noé | B | Step 2, done jointly: search of the shared wrong values in the 100 cells, 2-of-3 and 3-of-5 verdicts, SQL root cause of C10, row-level and customer-level delta on `kit/data/boutique.sqlite`, independent checks (boundary fixture, partition invariant), empty-selection analysis of the shared 0, DEMO-VOTE; section 2 of this report | `td2/B-consensus/wrong-consensus-td2.py`, `td2/B-consensus/td2-wrong-consensus-run.txt`, section 2 |
-| Emma | C | _to fill_ | |
-| Bart | C | _to fill_ | |
+| Emma | C | Step 3 done together with Bart (commits from Bart's branch): routing rule written from the TD 1 table, with the cells that justify each line; `RESOURCES` and `choose` of the routing workshop adapted; simulator run before and after (7 kit scenarios + 5 added); section 3 of this report | `td2/C-routing/routing-rule-td2.md`, `kit/atelier-routage.py`, `td2/C-routing/routage-td2-before.jsonl`, `td2/C-routing/routage-td2-after.jsonl`, section 3 |
+| Bart | C | Step 3 done together with Emma (same work and files) | same as Emma |
 
 ## 6. AI assistance
 
-_To fill (group): declared use of AI assistance for TD 2, with a link to [`prompts-en.md`](../prompts-en.md)._
+Each prompt is logged in [`prompts-en.md`](../prompts-en.md) (section 3, rows dated 2026-11-18) with what was kept and how it was checked.
+
+| Member | Tool | Entries | Main uses |
+|---|---|---:|---|
+| Benjamin, with Antonin (same computer) | Claude Code | 4 | Summary of the TD 2 steps; kit compared with pack 2026-11-18-students-5 and updated; explanation of the k-of-n vote, abstention and wrong consensus; repository reorganised into the layout asked by the teacher |
+| Jean-Walter (pair B, with Noé) | Claude Code | 4 | Location of the TD 2 assignment; `wrong-consensus-td2.py` and draft of section 2; remaining steps of pair B; branch update, section 2 merged, pair B contributions |
+| Bart, with Emma (pair C) | Claude Code | 1 | Routing rule (`td2/C-routing/routing-rule-td2.md`), adaptation of `kit/atelier-routage.py`, simulator outputs before and after, section 3 and pair C contributions |
+
+No figure rests on the AI alone: each script was run on the stored TD 1 traces, and its results were compared with the database or with another pair's script (column "Verification" of each row). For example, the quorum results of pair B are identical to pair A's `vote-comparison-td2.csv`.
 
 ## 7. Evidence
 
